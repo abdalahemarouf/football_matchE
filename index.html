@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Match | Communauté</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="ball">⚽</span> FOOTBALL<span>MATCH</span></a>
+    <nav>
+      <a href="#matches">Matchs</a>
+      <a href="#joueurs">Joueurs</a>
+      <a href="#publications">Publications</a>
+    </nav>
+    <button class="btn btn-outline" id="adminBtn">Espace Admin</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LA COMMUNAUTÉ DES PASSIONNÉS</p>
+        <h1>Le football se joue<br><span>ensemble.</span></h1>
+        <p class="hero-text">Organise tes matchs, trouve tes adversaires et partage les nouvelles de ton équipe.</p>
+        <a class="btn" href="#matches">Découvrir les matchs</a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-ball">⚽</div>
+        <p class="eyebrow">FAIR-PLAY • ÉQUIPE • PASSION</p>
+        <h3>Prêt pour le prochain match ?</h3>
+        <p>Publie ton match et invite les joueurs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="matches">
+      <div class="section-head">
+        <div><p class="eyebrow">RENDEZ-VOUS SUR LE TERRAIN</p><h2>Les prochains matchs</h2></div>
+        <span class="count" id="matchCount">0 match</span>
+      </div>
+      <form id="matchForm" class="panel form-grid">
+        <h3 class="full">Proposer un match</h3>
+        <label>Équipe / joueur 1<input name="team1" required maxlength="35" placeholder="Ex. Les Lions"></label>
+        <label>Équipe / joueur 2<input name="team2" required maxlength="35" placeholder="Ex. Les Aigles"></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Lieu<input name="place" required maxlength="60" placeholder="Ex. Terrain Hilton"></label>
+        <label>Type de match<select name="type"><option>5vs5</option><option>6vs6</option><option>7vs7</option><option>11vs11</option></select></label>
+        <button class="btn full" type="submit">＋ Ajouter le match</button>
+      </form>
+      <div id="matchesList" class="cards"></div>
+    </section>
+
+    <section class="section" id="joueurs">
+      <div class="section-head">
+        <div><p class="eyebrow">LES MEMBRES</p><h2>Joueurs</h2></div>
+        <span class="count" id="playerCount">0 joueur</span>
+      </div>
+      <form id="playerForm" class="panel inline-form">
+        <input name="name" required maxlength="35" placeholder="Ton nom de joueur">
+        <input name="team" maxlength="35" placeholder="Ton équipe (facultatif)">
+        <button class="btn" type="submit">Rejoindre</button>
+      </form>
+      <div id="playersList" class="player-list"></div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="section-head">
+        <div><p class="eyebrow">ACTUALITÉS DE LA COMMUNAUTÉ</p><h2>Publications des joueurs</h2></div>
+        <span class="count" id="postCount">0 publication</span>
+      </div>
+      <form id="postForm" class="panel">
+        <h3>Partager une publication</h3>
+        <div class="form-grid">
+          <label>Ton nom<input name="author" required maxlength="35" placeholder="Nom du joueur"></label>
+          <label class="full">Ton message<textarea name="content" required maxlength="500" rows="3" placeholder="Écris ton message, annonce un match ou encourage ton équipe..."></textarea></label>
+          <button class="btn full" type="submit">Publier</button>
+        </div>
+      </form>
+      <div id="postsList" class="posts"></div>
+    </section>
+  </main>
+
+  <footer>FOOTBALL MATCH <span>•</span> Jouons avec fair-play.</footer>
+  <div id="notice" class="notice" role="status"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
